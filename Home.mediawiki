@@ -9,6 +9,9 @@ Dahinter steckt eine ["Datenbank"], die von mehreren Tools auf dem Server benutz
 Allgemein werden sämtliche Informationen die an den Server gesendet werden im Krähennest ausgewertet.
 Momentan werden noch einige Kartendaten von Skripten um die Krähenkarte verarbeitet.
 
+[[http://ksk.jonnyjd.net/arch.png]]
+([http://ksk.jonnyjd.net/arch.dia source])
+
 Wenn neue Funktionen dem Server hinzugefügt werden, dann vorzugsweise hier im Krähennest.
 Die Implementationssprache ist gut zum kooperativen Arbeiten geeignet
 und die Architektur ist im Gegensatz zu den gewachsenen Tools [https://github.com/JonnyJD/kraehenscanner/wiki kskscanner] und Krähenkarte
