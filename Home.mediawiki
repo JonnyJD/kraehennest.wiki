@@ -3,27 +3,27 @@
 Das Krähennest ist das zentrale Gehirn des Krähenservers in der alle Informationen zusammenlaufen.
 Es besteht im wesentlichen aus einer Sammlung von [http://de.wikipedia.org/wiki/Python_%28Programmiersprache%29 Python] Skripten.
 Dahinter steckt eine ["Datenbank"], die von mehreren Tools auf dem Server benutzt wird und die ["Bildersammlung"] wird benutzt.
- * Die CGI-Version des ["kskscanner"]s liest gesendeten Quellcode und gibt eine Auswertung zurück.
- * Die ["Krähenkarte"] stellt die bekannte Karte dar und empfängt Aktualisierungen vom ["Krähenauge"].
+* Die CGI-Version des [https://github.com/JonnyJD/kraehenscanner/wiki kskscanner]s liest gesendeten Quellcode und gibt eine Auswertung zurück.
+* Die ["Krähenkarte"] stellt die bekannte Karte dar und empfängt Aktualisierungen vom [https://github.com/JonnyJD/kraehenauge/wiki Krähenauge].
 
 Allgemein werden sämtliche Informationen die an den Server gesendet werden im Krähennest ausgewertet.
-Momentan werden noch einige Kartendaten von Skripten um die ["Krähenkarte"] verarbeitet.
+Momentan werden noch einige Kartendaten von Skripten um die Krähenkarte verarbeitet.
 
-Wenn neue Funktionen dem Server hinzugefügt werden, dann vorzugsweise hier im ["Krähennest"].
+Wenn neue Funktionen dem Server hinzugefügt werden, dann vorzugsweise hier im Krähennest.
 Die Implementationssprache ist gut zum kooperativen Arbeiten geeignet
-und die Architektur ist im Gegensatz zu den gewachsenen Tools ["kskscanner"] und ["Krähenkarte"]
+und die Architektur ist im Gegensatz zu den gewachsenen Tools [https://github.com/JonnyJD/kraehenscanner/wiki kskscanner] und Krähenkarte
 stark duchgeplant und hoffentlich leicht erweiterbar.
 
 Es gibt eine '''[http://doc.kraehen.org/tools/ epydoc Dokumentation] für das Krähennest'''. Um sich ein Bild zu machen vom Code eignen sich [source:nest/trunk/admin.py admin.py] und [source:nest/trunk/allianz.py allianz.py]. Bei den anderen Dateien sind teilweise noch Aufräumarbeiten geplant.
 
-Es wird manchmal auch vom ganzen Server mit allen Komponenten als ["Krähennest"] gesprochen.
+Es wird manchmal auch vom ganzen Server mit allen Komponenten als Krähennest gesprochen.
 
 == Komponenten ==
 
  * Karte
  * Übersichten
- * ["Wirtschaft"]
- * ["Ereignisse"]
+ * Wirtschaft
+ * Ereignisse
 
 == Permanent-URLs ==
 
@@ -57,35 +57,32 @@ damit die URLs den Skripten zugeordnet werden.
 Sie ist im Repository des Nestes enthalten und sollte NICHT getrennt heruntergeladen sondern von dort includiert werden.
 
 Beispiel:
-{{{
-Include /home/jonnyjd/svn/ksk-tools/nest/trunk/url.conf
-ScriptAlias /nest/ /home/jonnyjd/svn/ksk-tools/nest/trunk/
-<Directory "/home/jonnyjd/svn/ksk-tools/nest/trunk">
+  Include /home/jonnyjd/svn/ksk-tools/nest/trunk/url.conf
+  ScriptAlias /nest/ /home/jonnyjd/svn/ksk-tools/nest/trunk/
+  <Directory "/home/jonnyjd/svn/ksk-tools/nest/trunk">
         AllowOverride None
         Options +ExecCGI
         Order allow,deny
         Allow from all
-</Directory>
-}}}
+  </Directory>
 
 Alternativ kann man die Skripte auch direkt ins DocRoot legen, aber dann muss man unbedingt aufpassen,
 dass kein direkter Zugriff erfolgen kann, da sonst der Quellcode mit etwaigen Passwörter angezeigt wird!
 
-{{{
-Include /var/www/nest/trunk/url.conf
-<Directory "/var/www/nest/trunk">
+  Include /var/www/nest/trunk/url.conf
+  <Directory "/var/www/nest/trunk">
         AllowOverride None
         Options +ExecCGI
         Order allow,deny
         Allow from all
         AddHandler cgi-script .py
-</Directory>
-}}}
+  </Directory>
+
 
 mod_python wird NICHT benötigt.
 Es reicht Python auf dem Server allgemein installiert zu haben.
 In Unix/Linux wird die 1. Zeile des Skripts benutzt um herauszufinden womit das Skript gestartet werden soll:
-  `#!/usr/bin/python`
+  #!/usr/bin/python
 In Windows sollte dies über die Dateitypzuordnung in der Registry laufen.
 Womöglich ist '`ScriptInterpreterSource Registry`' zu setzen.
 
@@ -100,29 +97,29 @@ Administrationsrechte auf der Datenbank.
 
 == Und das Ganze jetzt mal auf deutsch am Beispiel von Mac OS X 10.6 ==
 
- * MAMP herunterladen und installieren: http://www.mamp.info/en/index.html
- * MAMP starten: jetzt laufen Apache, PHP und mySQL automatisch, eine Startseite http://localhost:8888/MAMP/?language=English sollte sich im Browser öffnen
- * auf den phpMyAdmin gehen und eine Datenbank erstellen sowie deren Namen merken
- * unter /Applications/MAMP/ befinden sich alle wichtigen Ordner, u.a. der Ordner htdocs
- * die Tools (z.B das Krähennest) in den Ordner htdocs auschecken:
-{{{
-cd /Applications/MAMP/htdocs
-mkdir nest
-svn checkout http://svn.kraehen.org/tools/nest/trunk nest
-}}}
- * die Einstellungen des Apache-Servers ändern, indem wir die Datei /Applications/MAMP/conf/apache/httpd.conf öffnen und folgendes am Ende einfügen
-{{{
-Include /Applications/MAMP/htdocs/nest/url.conf
-#ScriptAlias /nest/ /Applications/MAMP/htdocs/nest/
-<Directory "/Applications/MAMP/htdocs/nest">
-AllowOverride None
-Options +ExecCGI
-Order allow,deny
-Allow from all
-AddHandler cgi-script .py
-</Directory>
-}}}
- * die Datei config-example.py im Ordner htdocs/nest in den gleichen Ordner als config.py kopieren
- * config.py öffnen und db_user, db_passwd (beides "root" bei MAMP), db (Datenbankname von oben) eintragen, bei get_username den eigenen Username und bei is_admin sowie bei is_kraehe ein True statt ein False zurückgeben
- * mysqldb und libxml2 installieren; beides scheint nur mit macports ordentlich zu gehen, siehe aber den nächsten Punkt
- * braucht man keine Interaktion mit dem Auge (libxml2) kann man auch den [http://bitnami.org/stack/djangostack Djangostack] installieren und eine leere libxml2.py ins Nest legen
+* MAMP herunterladen und installieren: http://www.mamp.info/en/index.html
+* MAMP starten: jetzt laufen Apache, PHP und mySQL automatisch, eine Startseite http://localhost:8888/MAMP/?language=English sollte sich im Browser öffnen
+* auf den phpMyAdmin gehen und eine Datenbank erstellen sowie deren Namen merken
+* unter /Applications/MAMP/ befinden sich alle wichtigen Ordner, u.a. der Ordner htdocs
+* die Tools (z.B das Krähennest) in den Ordner htdocs auschecken:
+
+  cd /Applications/MAMP/htdocs
+  mkdir nest
+  git clone http://github.com/JonnyJD/kraehennest nest
+
+* die Einstellungen des Apache-Servers ändern, indem wir die Datei /Applications/MAMP/conf/apache/httpd.conf öffnen und folgendes am Ende einfügen
+
+  Include /Applications/MAMP/htdocs/nest/url.conf
+  #ScriptAlias /nest/ /Applications/MAMP/htdocs/nest/
+  <Directory "/Applications/MAMP/htdocs/nest">
+    AllowOverride None
+    Options +ExecCGI
+    Order allow,deny
+    Allow from all
+    AddHandler cgi-script .py
+  </Directory>
+
+* die Datei config-example.py im Ordner htdocs/nest in den gleichen Ordner als config.py kopieren
+* config.py öffnen und db_user, db_passwd (beides "root" bei MAMP), db (Datenbankname von oben) eintragen, bei get_username den eigenen Username und bei is_admin sowie bei is_kraehe ein True statt ein False zurückgeben
+* mysqldb und libxml2 installieren; beides scheint nur mit macports ordentlich zu gehen, siehe aber den nächsten Punkt
+* braucht man keine Interaktion mit dem Auge (libxml2) kann man auch den [http://bitnami.org/stack/djangostack Djangostack] installieren und eine leere libxml2.py ins Nest legen
