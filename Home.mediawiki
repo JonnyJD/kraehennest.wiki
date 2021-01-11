@@ -23,10 +23,10 @@ Es wird manchmal auch vom ganzen Server mit allen Komponenten als Krähennest ge
 
 == Komponenten ==
 
- * Karte
- * Übersichten
- * Wirtschaft
- * Ereignisse
+* Karte
+* Übersichten
+* Wirtschaft
+* Ereignisse
 
 == Permanent-URLs ==
 
@@ -97,6 +97,13 @@ Auch hier ist natürlich wieder eine Datenbankanbindung von Nöten. Diese und an
 Es können und sollten aber hier andere Zugangsdaten verwendet werden.
 Das Krähennest braucht wie die ["Krähenkarte"] nur die Rechte `SELECT`, `INSERT`, `UPDATE` und `DELETE` und keine
 Administrationsrechte auf der Datenbank.
+
+= Bildersammlung =
+
+Die verschiedenen Serverseiten nicht alle ihre eigenen Bilder und Bildversionen speichern und die Bilder sollten auch nicht mehr im Repository doppelt und dreifach gespeichert werden.
+Aus diesem Grund wird eine zentrale Bildersammlung gehalten die von der Krähenkarte genutzt wird.
+
+Die Bilder werden auf dem Server unter /img gelagert um man kann sie als [http://ksk.jonnyjd.net/img.zip img.zip] herunterladen.
 
 == Und das Ganze jetzt mal auf deutsch am Beispiel von Mac OS X 10.6 ==
 
