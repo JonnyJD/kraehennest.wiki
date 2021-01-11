@@ -105,6 +105,10 @@ Aus diesem Grund wird eine zentrale Bildersammlung gehalten die von der Krähenk
 
 Die Bilder werden auf dem Server unter /img gelagert um man kann sie als [http://ksk.jonnyjd.net/img.zip img.zip] herunterladen.
 
+= Datenbank =
+
+Es gibt ein Backup der [http://ksk.jonnyjd.net/rb.sql.gz alten Datenbank].
+
 == Und das Ganze jetzt mal auf deutsch am Beispiel von Mac OS X 10.6 ==
 
 * MAMP herunterladen und installieren: http://www.mamp.info/en/index.html
